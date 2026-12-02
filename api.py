@@ -35,7 +35,7 @@ def calc_pay():
             final_take_home = ((data['rate'] * 2) * over_hours) + reg_take_home
 
     response = {
-        'take_home': take_home
+        'take_home': final_take_home
     }
 
     return jsonify({'data': response})
