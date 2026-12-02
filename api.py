@@ -27,7 +27,7 @@ def calc_pay():
         double_pay = 0
 
         #Calculate overtime pay based on type (time and a half or double time)
-        if data['overtime_type'] == 'time_half':
+        if data['overtime_type'] == 'time_and_half':
             take_home = (data['rate'] * 1.5) * over_hours
         else:
             take_home = (data['rate'] * 2) * over_hours
