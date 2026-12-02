@@ -11,7 +11,9 @@ def calc_pay():
 
     required_fields = ['rate', 'hours_worked', 'overtime', 'overtime_type']
 
-    take_home = data['rate'] * data['hours_worked']
+    reg_take_home = data['rate'] * data['hours_worked']
+
+    final_take_home = 0.0
 
     #Make sure request is in JSON format
     if not request.is_json:
@@ -28,9 +30,9 @@ def calc_pay():
 
         #Calculate overtime pay based on type (time and a half or double time)
         if data['overtime_type'] == 'time_and_half':
-            take_home = (data['rate'] * 1.5) * over_hours
+            final_take_home = ((data['rate'] * 1.5) * over_hours) + reg_take_home
         else:
-            take_home = (data['rate'] * 2) * over_hours
+            final_take_home = ((data['rate'] * 2) * over_hours) + reg_take_home
 
     response = {
         'take_home': take_home
