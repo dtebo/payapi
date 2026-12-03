@@ -25,8 +25,6 @@ def calc_pay():
     
     if data['overtime'] == True:
         over_hours = data['hours_worked'] - 40
-        time_half_pay = 0
-        double_pay = 0
 
         #Calculate overtime pay based on type (time and a half or double time)
         if data['overtime_type'] == 'time_and_half':
