@@ -23,14 +23,13 @@ def calc_pay():
         if field not in data:
             return jsonify({'error': 'Missing data in request'}), 400
     
-    if data['overtime'] == True:
-        over_hours = data['hours_worked'] - 40
+    over_hours = data['hours_worked'] - 40
 
-        #Calculate overtime pay based on type (time and a half or double time)
-        if data['overtime_type'] == 'time_and_half':
-            final_take_home = ((data['rate'] * 1.5) * over_hours) + reg_take_home
-        else:
-            final_take_home = ((data['rate'] * 2) * over_hours) + reg_take_home
+    #Calculate overtime pay based on type (time and a half or double time)
+    if data['overtime_type'] == 'time_and_half':
+        final_take_home = ((data['rate'] * 1.5) * over_hours) + reg_take_home
+    else:
+        final_take_home = ((data['rate'] * 2) * over_hours) + reg_take_home
 
     response = {
         'take_home': final_take_home
