@@ -9,7 +9,7 @@ def home():
 def calc_pay():
     data = request.get_json()
 
-    required_fields = ['rate', 'hours_worked', 'overtime', 'overtime_type']
+    required_fields = ['rate', 'hours_worked', 'overtime_type']
 
     reg_take_home = data['rate'] * data['hours_worked']
 
