@@ -1,4 +1,5 @@
 from flask import Flask, request, jsonify
+import requests
 app = Flask(__name__)
 
 @app.route('/', methods=['GET'])
@@ -8,7 +9,7 @@ def home():
 @app.route('/fedtax', methods=['POST'])
 def federal_tax(salary):
     #Get Federal Tax Rates
-    tax_data = request.get_json("https://calcinum.com/api/v1/federal-brackets.json")
+    tax_data = requests.get("https://calcinum.com/api/v1/federal-brackets.json")
     brackets_2026 = tax_data["2026"]["brackets"]["single"]
     std_ded = tax_data["2026"]["standard_deduction"]["single"]
 
