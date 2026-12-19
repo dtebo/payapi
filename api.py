@@ -9,7 +9,7 @@ def home():
 @app.route('/fedtax', methods=['POST'])
 def federal_tax(salary):
     #Get Federal Tax Rates
-    tax_data = requests.get("https://calcinum.com/api/v1/federal-brackets.json").json()
+    tax_data = requests.get("https://calcinum.com/api/v1/federal-brackets.json", timeout=0.001).json()
 
     if tax_data.status_code != 200:
         return jsonify({"error_code": tax_data.status_code})
