@@ -5,24 +5,25 @@ app = Flask(__name__)
 def home():
     return jsonify({'data': 'hello world'})
 
-@app.route('/calcpay', methods=['POST'])
-def calc_pay():
+@app.route('/fedtax', method=['GET'])
+def federal_tax(salary):
     #Get Federal Tax Rates
     tax_data = request.get_json("https://calcinum.com/api/v1/federal-brackets.json")
     brackets_2026 = tax_data["2026"]["brackets"]["single"]
     std_ded = tax_data["2026"]["standard_deduction"]["single"]
 
-    def federal_tax(salary):
-        taxable = max(0, salary - std_ded)
-        tax, prev = 0, 0
-        for b in brackets_2026:
-            limit = b["limit"] or float("inf")
-            if taxable < prev: break
+    taxable = max(0, salary - std_ded)
+    tax, prev = 0, 0
+    for b in brackets_2026:
+        limit = b["limit"] or float("inf")
+        if taxable < prev: break
 
-            tax += (min(taxable, limit) - prev) * b["rate"]
-            prev = limit
-        return tax
-    
+        tax += (min(taxable, limit) - prev) * b["rate"]
+        prev = limit
+    return tax
+
+@app.route('/calcpay', methods=['POST'])
+def calc_pay():
     data = request.get_json()
 
     required_fields = ['rate', 'hours_worked', 'overtime_type']
