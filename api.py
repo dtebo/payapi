@@ -20,7 +20,7 @@ def federal_tax(salary):
 
         tax += (min(taxable, limit) - prev) * b["rate"]
         prev = limit
-    return tax
+    return jsonify({'taxdata': tax})
 
 @app.route('/calcpay', methods=['POST'])
 def calc_pay():
