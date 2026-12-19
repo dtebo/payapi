@@ -6,7 +6,7 @@ app = Flask(__name__)
 def home():
     return jsonify({'data': 'hello world'})
 
-@app.route('/fedtax/<float:salary>', methods=['POST'])
+@app.route('/fedtax/<int:salary>', methods=['POST'])
 def federal_tax(salary):
     #Get Federal Tax Rates
     tax_data = requests.get("https://calcinum.com/api/v1/federal-brackets.json", timeout=0.001).json()
