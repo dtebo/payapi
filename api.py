@@ -1,35 +1,18 @@
 from flask import Flask, request, jsonify
+from client_example import get_pa_eit, get_tax_rates, get_pa_lst
 import requests
+
 app = Flask(__name__)
 
 @app.route('/', methods=['GET'])
 def home():
     return jsonify({'data': 'hello world'})
 
-@app.route('/fedtax/<int:salary>', methods=['POST'])
-def federal_tax(salary):
-    #Get Federal Tax Rates
-    tax_data = requests.get("https://calcinum.com/api/v1/federal-brackets.json", timeout=0.001).json()
-
-    if tax_data.status_code != 200:
-        return jsonify({"error_code": tax_data.status_code})
-    
-    brackets_2026 = tax_data["2026"]["brackets"]["single"]
-    std_ded = tax_data["2026"]["standard_deduction"]["single"]
-
-    taxable = max(0, salary - std_ded)
-    tax, prev = 0, 0
-    for b in brackets_2026:
-        limit = b["limit"] or float("inf")
-        if taxable < prev: break
-
-        tax += (min(taxable, limit) - prev) * b["rate"]
-        prev = limit
-    return jsonify({'taxdata': tax})
-
 @app.route('/calcpay', methods=['POST'])
 def calc_pay():
     data = request.get_json()
+    rate_data = get_tax_rates(2027, "PA")
+    pa_income_tax_rate = rate_data["pennsylvania"]["income_tax"]["employee_rate"]
 
     required_fields = ['rate', 'hours_worked', 'overtime_type']
 
